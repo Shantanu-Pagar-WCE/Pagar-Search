@@ -1,153 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="color-scheme" content="dark">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Network Explorer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body class="locked">
 
-    <div id="app" hidden>
+<div id="app" hidden>
 
-        <header class="top">
-            <div class="brand">
-                <h1>Network Explorer</h1>
-                <p id="stats" class="stats">Loading your connections…</p>
-            </div>
-            <div class="top-actions">
-                <span id="meName" class="me" title="Signed in"></span>
-                <button id="openImport" class="btn ghost" type="button">Import data</button>
-                <button id="logout" class="btn ghost" type="button">Log out</button>
-            </div>
-        </header>
+<header class="top">
+  <div class="brand">
+    <h1>Network Explorer</h1>
+    <p id="stats" class="stats">Loading your connections…</p>
+  </div>
+  <div class="top-actions">
+    <span id="meName" class="me" title="Signed in"></span>
+    <button id="openImport" class="btn ghost" type="button">Import data</button>
+    <button id="logout" class="btn ghost" type="button">Log out</button>
+  </div>
+</header>
 
-        <div class="layout">
-            <aside class="filters" aria-label="Filters">
-                <div class="field">
-                    <label for="q">Name</label>
-                    <input id="q" type="search" placeholder="e.g. Vaibhav Bansode" autocomplete="off">
-                </div>
+<div class="layout">
+  <aside class="filters" aria-label="Filters">
+    <div class="field">
+      <label for="q">Name</label>
+      <input id="q" type="search" placeholder="e.g. Vaibhav Bansode" autocomplete="off">
+    </div>
 
-                <div class="field combo">
-                    <label for="company">Company</label>
-                    <input id="company" type="search" placeholder="Type to pick a company" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="companyList">
-                    <ul id="companyList" class="combo-list" role="listbox" hidden></ul>
-                </div>
-                <div id="topCompanies" class="chips" aria-label="Top companies"></div>
+    <div class="field combo">
+      <label for="company">Company</label>
+      <input id="company" type="search" placeholder="Type to pick a company" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="companyList">
+      <ul id="companyList" class="combo-list" role="listbox" hidden></ul>
+    </div>
+    <div id="topCompanies" class="chips" aria-label="Top companies"></div>
 
-                <div class="field">
-                    <label for="role">Job role</label>
-                    <input id="role" type="search" placeholder="e.g. engineer, manager, intern" autocomplete="off">
-                </div>
+    <div class="field">
+      <label for="role">Job role</label>
+      <input id="role" type="search" placeholder="e.g. engineer, manager, intern" autocomplete="off">
+    </div>
 
-                <div class="field">
-                    <label for="location">Location</label>
-                    <input id="location" type="search" placeholder="Shown when your data has locations" autocomplete="off">
-                </div>
+    <div class="field">
+      <label for="location">Location</label>
+      <input id="location" type="search" placeholder="Shown when your data has locations" autocomplete="off">
+    </div>
 
-                <div class="field">
-                    <label for="year">Connected in</label>
-                    <select id="year">
-                        <option value="">Any year</option>
-                    </select>
-                </div>
+    <div class="field">
+      <label for="year">Connected in</label>
+      <select id="year"><option value="">Any year</option></select>
+    </div>
 
-                <div class="field">
-                    <label for="sort">Sort by</label>
-                    <select id="sort">
-                        <option value="new">Newest connection</option>
-                        <option value="old">Oldest connection</option>
-                        <option value="name">Name A–Z</option>
-                        <option value="company">Company A–Z</option>
-                    </select>
-                </div>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="new">Newest connection</option>
+        <option value="old">Oldest connection</option>
+        <option value="name">Name A–Z</option>
+        <option value="company">Company A–Z</option>
+      </select>
+    </div>
 
-                <label class="check"><input id="complete" type="checkbox"> Only profiles with company and role</label>
-                <label class="check"><input id="hasEmail" type="checkbox"> Only profiles with email</label>
+    <label class="check"><input id="complete" type="checkbox"> Only profiles with company and role</label>
+    <label class="check"><input id="hasEmail" type="checkbox"> Only profiles with email</label>
 
-                <button id="reset" class="btn ghost full" type="button">Clear all filters</button>
-            </aside>
+    <button id="reset" class="btn ghost full" type="button">Clear all filters</button>
+  </aside>
 
-            <main class="results">
-                <div class="results-head">
-                    <p id="count" class="count" aria-live="polite"></p>
-                </div>
-                <div id="grid" class="grid"></div>
-                <div id="empty" class="empty" hidden></div>
-                <button id="more" class="btn primary more" type="button" hidden>Show more</button>
-            </main>
+  <main class="results">
+    <div class="results-head">
+      <p id="count" class="count" aria-live="polite"></p>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+    <button id="more" class="btn primary more" type="button" hidden>Show more</button>
+  </main>
+</div>
+
+</div><!-- /#app -->
+
+<dialog id="importDialog">
+  <form method="dialog" class="dlg-head">
+    <h2>Import your connections</h2>
+    <button class="btn ghost small" aria-label="Close">Close</button>
+  </form>
+  <div class="dlg-body">
+    <p>Choose a <strong>Connections.csv</strong> file from your LinkedIn export. Only people who are not already in the database are added; the rest are skipped. New people continue the numbering (<code>connection1</code>, <code>connection2</code>…).</p>
+    <input id="csvFile" type="file" accept=".csv,text/csv">
+    <p id="importInfo" class="muted"></p>
+    <div class="dlg-actions">
+      <button id="useLocal" class="btn ghost" type="button" disabled>Use in this browser only</button>
+      <button id="uploadFb" class="btn primary" type="button" disabled>Add new connections</button>
+    </div>
+    <progress id="prog" max="100" value="0" hidden></progress>
+    <p id="importStatus" class="status" role="status"></p>
+  </div>
+</dialog>
+
+
+<section id="auth" class="auth" aria-label="Sign in or create an account">
+  <div class="auth-card">
+    <div class="auth-side">
+      <h2>Network Explorer</h2>
+      <p>Search your LinkedIn connections by name, company and role. Sign in to continue.</p>
+    </div>
+    <div class="auth-main">
+      <div class="tabs" role="tablist">
+        <button id="tabLogin" class="tab on" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button id="tabSignup" class="tab" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <label>Email<input id="liEmail" type="email" autocomplete="email" required></label>
+        <label>Password
+          <span class="pw"><input id="liPass" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="liPass">Show</button></span>
+        </label>
+        <p class="form-msg" id="liMsg" role="alert"></p>
+        <button id="liBtn" class="btn primary full" type="submit">Sign in</button>
+      </form>
+
+      <form id="signupForm" class="auth-form" novalidate hidden>
+        <label>Full name<input id="suName" type="text" autocomplete="name" required></label>
+        <label>Email<input id="suEmail" type="email" autocomplete="email" required></label>
+        <label>Phone number<input id="suPhone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+        <div class="two">
+          <label>College<input id="suCollege" type="text" autocomplete="organization" required></label>
+          <label>Company<input id="suCompany" type="text" autocomplete="organization" placeholder="Or “Student”" required></label>
         </div>
+        <label>Password
+          <span class="pw"><input id="suPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="suPass">Show</button></span>
+          <small>At least 8 characters.</small>
+        </label>
+        <label>Confirm password<input id="suPass2" type="password" autocomplete="new-password" required></label>
+        <p class="form-msg" id="suMsg" role="alert"></p>
+        <button id="suBtn" class="btn primary full" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+</section>
 
-    </div><!-- /#app -->
-
-    <dialog id="importDialog">
-        <form method="dialog" class="dlg-head">
-            <h2>Import your connections</h2>
-            <button class="btn ghost small" aria-label="Close">Close</button>
-        </form>
-        <div class="dlg-body">
-            <p>Choose the <strong>Connections.csv</strong> file from your LinkedIn export. Each person is saved as <code>connection1</code>, <code>connection2</code>… and each company as <code>company1</code>, <code>company2</code>…</p>
-            <input id="csvFile" type="file" accept=".csv,text/csv">
-            <p id="importInfo" class="muted"></p>
-            <div class="dlg-actions">
-                <button id="useLocal" class="btn ghost" type="button" disabled>Use in this browser only</button>
-                <button id="uploadFb" class="btn primary" type="button" disabled>Upload to Firebase</button>
-            </div>
-            <progress id="prog" max="100" value="0" hidden></progress>
-            <p id="importStatus" class="status" role="status"></p>
-        </div>
-    </dialog>
-
-
-    <section id="auth" class="auth" aria-label="Sign in or create an account">
-        <div class="auth-card">
-            <div class="auth-side">
-                <h2>Network Explorer</h2>
-                <p>Search your LinkedIn connections by name, company and role. Sign in to continue.</p>
-            </div>
-            <div class="auth-main">
-                <div class="tabs" role="tablist">
-                    <button id="tabLogin" class="tab on" type="button" role="tab" aria-selected="true">Sign in</button>
-                    <button id="tabSignup" class="tab" type="button" role="tab" aria-selected="false">Create account</button>
-                </div>
-
-                <form id="loginForm" class="auth-form" novalidate>
-                    <label>Email<input id="liEmail" type="email" autocomplete="email" required></label>
-                    <label>Password
-                        <span class="pw"><input id="liPass" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="liPass">Show</button></span>
-                    </label>
-                    <p class="form-msg" id="liMsg" role="alert"></p>
-                    <button id="liBtn" class="btn primary full" type="submit">Sign in</button>
-                </form>
-
-                <form id="signupForm" class="auth-form" novalidate hidden>
-                    <label>Full name<input id="suName" type="text" autocomplete="name" required></label>
-                    <label>Email<input id="suEmail" type="email" autocomplete="email" required></label>
-                    <label>Phone number<input id="suPhone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></label>
-                    <div class="two">
-                        <label>College<input id="suCollege" type="text" autocomplete="organization" required></label>
-                        <label>Company<input id="suCompany" type="text" autocomplete="organization" placeholder="Or “Student”" required></label>
-                    </div>
-                    <label>Password
-                        <span class="pw"><input id="suPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="suPass">Show</button></span>
-                        <small>At least 8 characters.</small>
-                    </label>
-                    <label>Confirm password<input id="suPass2" type="password" autocomplete="new-password" required></label>
-                    <p class="form-msg" id="suMsg" role="alert"></p>
-                    <button id="suBtn" class="btn primary full" type="submit">Create account</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <script src="app.js"></script>
+<script src="app.js"></script>
 </body>
-
 </html>
